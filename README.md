@@ -53,6 +53,10 @@ python3 -m venv .venv
 
 Run any pipeline:
 ```bash
+# Drag-and-drop unified CLI (auto-detects focus stack vs single shot)
+.venv/bin/python -u retouch_cli.py "/path/to/photo_1.jpg" ["/path/to/photo_2.jpg" ...]
+
+# Or run specific batch scripts directly
 .venv/bin/python -u retouch_pipeline.py
 .venv/bin/python -u retouch_30318.py
 .venv/bin/python -u retouch_24267.py
@@ -60,10 +64,19 @@ Run any pipeline:
 
 ---
 
+## OpenBot Drag-and-Drop Skill
+
+This repo ships an OpenBot-compatible skill at [`skills/studio-photo-retouch/SKILL.md`](skills/studio-photo-retouch/SKILL.md). See [`INSTALL_OPENBOT.md`](INSTALL_OPENBOT.md) for full setup instructions (clone, `.venv`, symlink to `~/.agents/skills/studio-photo-retouch`).
+
+---
+
 ## Repository Contents
 
 | File | Purpose |
 | :--- | :--- |
+| `retouch_cli.py` | Unified drag-and-drop CLI (`auto`, `stack`, `single`) with verification crop output |
+| `skills/studio-photo-retouch/SKILL.md` | OpenBot skill definition for drag-and-drop product/jewelry retouching |
+| `INSTALL_OPENBOT.md` | Step-by-step OpenBot installation & verification guide |
 | `retouch_pipeline.py` | Full-res focus-stacking + surgical dust + `3692F`-matched studio retouching |
 | `retouch_30318.py` | Leather charms & gold hardware retouching on yellow backdrop |
 | `retouch_24267.py` | Overhead strobe & sawhorse removal + terry-cloth pouch polish |
